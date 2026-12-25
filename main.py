@@ -23,11 +23,13 @@ def output_dir() -> str:
 
 
 def main() -> None:
+    assert len(LINE) <= 160, len(LINE)
     directory = output_dir()
     os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE + "\n")
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
